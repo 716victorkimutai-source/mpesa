@@ -8,3 +8,8 @@ __pycache__/
 .venv/
 venv/
 instance/
+*.bak
+*.bak*
+*.before_deposit_patch
+*.key
+*.log
