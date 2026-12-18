@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087a4b">
+<title>{% block title %}Smart Savings{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span> Smart Savings</a>
+{% if session.get('logged_in') %}<a class="logout" href="{{ url_for('logout') }}">Lock app</a>{% endif %}</header>
+<main class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+{% if session.get('logged_in') %}
+<nav class="bottom-nav">
+<a href="{{ url_for('dashboard') }}">⌂<small>Home</small></a>
+<a href="{{ url_for('deposit') }}">＋<small>Deposit</small></a>
+<a href="{{ url_for('transactions') }}">↕<small>History</small></a>
+<a href="{{ url_for('goals') }}">◎<small>Goals</small></a>
+</nav>
+{% endif %}
+</body></html>

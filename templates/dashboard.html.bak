@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="greeting"><div><div class="eyebrow">YOUR MONEY, YOUR PLAN</div><h1>My savings</h1></div><span class="avatar">★</span></div>
+<section class="balance-card"><div class="balance-label">TOTAL SAVINGS BALANCE</div><div class="balance">KSh {{ "{:,.2f}".format(balance) }}</div><div class="balance-foot">Local savings tracker</div></section>
+<div class="actions">
+<a class="action action-green" href="{{ url_for('deposit') }}"><b>＋</b><span>Deposit</span></a>
+<a class="action" href="{{ url_for('withdraw') }}"><b>↗</b><span>Withdraw</span></a>
+<a class="action" href="{{ url_for('transactions') }}"><b>↕</b><span>History</span></a>
+<a class="action" href="{{ url_for('goals') }}"><b>◎</b><span>Goals</span></a>
+</div>
+<div class="section-head"><h2>Savings goals</h2><a href="{{ url_for('goals') }}">See all</a></div>
+{% if goals %}
+<div class="goal-list">{% for goal in goals[:2] %}<div class="goal-card"><div class="goal-title">{{ goal.title }}</div><div class="muted">Target KSh {{ "{:,.2f}".format(goal.target) }}</div><div class="progress"><span style="width:{{ [((goal.saved / goal.target) * 100), 100]|min }}%"></span></div><small>{{ "%.0f"|format((goal.saved / goal.target) * 100) }}% saved</small></div>{% endfor %}</div>
+{% else %}<div class="empty compact">No goals yet. Create one to start planning.</div>{% endif %}
+<div class="section-head"><h2>Recent activity</h2><a href="{{ url_for('transactions') }}">View all</a></div>
+{% if recent %}<div class="list">{% for item in recent %}<div class="list-row"><div class="tx-icon {{ item.kind }}">{{ '＋' if item.kind == 'deposit' else '−' }}</div><div class="tx-main"><b>{{ item.kind|title }}</b><small>{{ item.created_at }}{% if item.note %} · {{ item.note }}{% endif %}</small></div><strong class="{{ item.kind }}">{{ '+' if item.kind == 'deposit' else '−' }} KSh {{ "{:,.2f}".format(item.amount) }}</strong></div>{% endfor %}</div>
+{% else %}<div class="empty">Your transactions will appear here.</div>{% endif %}
+<div class="small-stat">{{ transaction_count }} transaction(s) recorded</div>
+{% endblock %}

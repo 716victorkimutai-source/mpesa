@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}
+{% block content %}<a class="back" href="{{ url_for('dashboard') }}">← Dashboard</a><h1>About this app</h1><p>This is a learning project and local savings tracker. Entries are stored on this phone in an SQLite database.</p><p><b>Important:</b> Deposits and withdrawals only update this app's records. They do not send or receive money through M-Pesa. Daraja Sandbox connection will be configured and tested separately before any live integration is considered.</p>{% endblock %}

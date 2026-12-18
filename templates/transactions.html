@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Transaction history{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('dashboard') }}">← Dashboard</a><h1>Transaction history</h1><p class="muted">All recorded deposits and withdrawals.</p>
+{% if rows %}<div class="list">{% for item in rows %}<div class="list-row"><div class="tx-icon {{ item.kind }}">{{ '＋' if item.kind == 'deposit' else '−' }}</div><div class="tx-main"><b>{{ item.kind|title }}</b><small>{{ item.created_at }}{% if item.note %} · {{ item.note }}{% endif %}</small></div><strong class="{{ item.kind }}">{{ '+' if item.kind == 'deposit' else '−' }} KSh {{ "{:,.2f}".format(item.amount) }}</strong></div>{% endfor %}</div>
+{% else %}<div class="empty">No transactions have been recorded yet.</div>{% endif %}
+{% endblock %}

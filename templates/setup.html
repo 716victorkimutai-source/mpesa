@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Create PIN{% endblock %}
+{% block content %}
+<section class="auth-card"><div class="eyebrow">WELCOME</div><h1>Create your app PIN</h1>
+<p>Choose a private 4–12 digit PIN to protect this savings tracker.</p>
+<form method="post">
+<label>New PIN</label><input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="12" required>
+<label>Confirm PIN</label><input name="confirm_pin" type="password" inputmode="numeric" minlength="4" maxlength="12" required>
+<button class="primary full">Create secure PIN</button></form>
+<p class="hint">Keep your PIN private. This local demo is not a bank account.</p></section>
+{% endblock %}

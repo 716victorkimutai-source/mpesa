@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Savings goals{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('dashboard') }}">← Dashboard</a><h1>Savings goals</h1><p class="muted">Set targets and track what you are working towards.</p>
+<section class="form-card"><h2>Create a goal</h2><form method="post"><label>Goal name</label><input name="title" maxlength="60" placeholder="e.g. New laptop" required><label>Target amount (KSh)</label><input name="target" type="number" min="0.01" step="0.01" placeholder="e.g. 20000" required><button class="primary full">Create goal</button></form></section>
+{% for goal in goals %}<div class="goal-card standalone"><div class="goal-title">{{ goal.title }}</div><div class="muted">Target: KSh {{ "{:,.2f}".format(goal.target) }}</div><div class="progress"><span style="width:{{ [((goal.saved / goal.target) * 100), 100]|min }}%"></span></div><small>KSh {{ "{:,.2f}".format(goal.saved) }} saved · {{ "%.0f"|format((goal.saved / goal.target) * 100) }}%</small></div>{% else %}<div class="empty">No savings goals yet.</div>{% endfor %}
+{% endblock %}
