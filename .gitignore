@@ -8,5 +8,3 @@ __pycache__/
 .venv/
 venv/
 instance/
-uploads/
-.DS_Store
