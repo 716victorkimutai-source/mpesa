@@ -304,7 +304,7 @@ def about():
     return render_template("about.html")
 
 
-@app.route("/mpesa/callback", methods=["POST"])
+@app.route("/payments/callback", methods=["POST"])
 def mpesa_callback():
     ensure_pending_payments_table()
     payload = request.get_json(silent=True) or {}
