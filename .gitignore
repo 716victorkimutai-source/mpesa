@@ -13,3 +13,7 @@ instance/
 *.before_deposit_patch
 *.key
 *.log
+__pycache__/
+*.pyc
+.env
+*.db
