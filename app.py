@@ -225,6 +225,7 @@ def deposit():
             flash("Enter a valid Kenyan M-Pesa phone number (e.g. 0712345678).", "error")
         else:
             ensure_pending_payments_table()
+            ensure_goal_column()
             now_str = datetime.now().strftime("%d %b %Y, %I:%M %p")
             stk = trigger_stk_push(phone, amount, desc=note or "Savings Deposit")
             if not stk.get("ok"):
@@ -249,10 +250,12 @@ def deposit():
                             now_str,
                         ),
                     )
+                    gid = request.form.get("goal_id") or None
+                    con.execute("UPDATE pending_payments SET goal_id = ? WHERE checkout_request_id = ?", (gid, stk.get("checkout_request_id")))
                     con.commit()
                 flash("STK Push sent. Complete the prompt on your phone to confirm your deposit.", "success")
                 return redirect(url_for("dashboard"))
-    return render_template("transaction_form.html", action="Deposit", kind="deposit")
+    return render_template("transaction_form.html", action="Deposit", kind="deposit", goals=goal_list())
 @app.route("/withdraw", methods=["GET", "POST"])
 @login_required
 def withdraw():
@@ -307,6 +310,7 @@ def about():
 @app.route("/payments/callback", methods=["POST"])
 def mpesa_callback():
     ensure_pending_payments_table()
+    ensure_goal_column()
     payload = request.get_json(silent=True) or {}
     stk_cb = (payload.get("Body") or {}).get("stkCallback") or {}
 
@@ -328,7 +332,7 @@ def mpesa_callback():
 
     with db() as con:
         row = con.execute(
-            "SELECT id, phone, amount, note, status FROM pending_payments WHERE checkout_request_id = ?",
+            "SELECT id, phone, amount, note, status, goal_id FROM pending_payments WHERE checkout_request_id = ?",
             (checkout_req_id,),
         ).fetchone()
 
@@ -352,6 +356,8 @@ def mpesa_callback():
                     "INSERT INTO transactions(kind, amount, note, created_at) VALUES(?,?,?,?)",
                     ("deposit", row["amount"], tx_note[:100], now_str),
                 )
+                if row["goal_id"]:
+                    con.execute("UPDATE goals SET saved = saved + ? WHERE id = ?", (row["amount"], row["goal_id"]))
         else:
             if row["status"] == "pending":
                 new_status = "cancelled" if str(result_code) == "1032" else "failed"
@@ -366,6 +372,21 @@ def mpesa_callback():
         con.commit()
 
     return {"ResultCode": 0, "ResultDesc": "Accepted"}, 200
+
+
+def ensure_goal_column():
+    ensure_pending_payments_table()
+    with db() as con:
+        try:
+            con.execute("ALTER TABLE pending_payments ADD COLUMN goal_id INTEGER")
+            con.commit()
+        except Exception:
+            pass
+
+
+def goal_list():
+    with db() as con:
+        return con.execute("SELECT id, title FROM goals ORDER BY id DESC").fetchall()
 
 
 if __name__ == "__main__":

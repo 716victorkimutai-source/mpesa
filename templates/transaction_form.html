@@ -4,7 +4,7 @@
 <section class="form-card"><div class="eyebrow">SAVINGS ACTIVITY</div><h1>{{ action }}</h1>
 <p>{% if kind == 'deposit' %}Record money you have added to your savings.{% else %}Record money taken out of your savings.{% endif %}</p>
 <form method="post" onsubmit="this.querySelector('button').disabled=true"><label>Amount (KSh)</label><input name="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 500" required>
-{% if kind == "deposit" %}<label>M-Pesa phone number</label><input name="phone" type="tel" placeholder="e.g. 0712345678" required>{% endif %}<label>Note (optional)</label><input name="note" maxlength="100" placeholder="e.g. Weekly savings">
+{% if kind == "deposit" %}<label>M-Pesa phone number</label><input name="phone" type="tel" placeholder="e.g. 0712345678" required><label>Savings goal (optional)</label><select name="goal_id"><option value="">No goal</option>{% for g in goals %}<option value="{{ g['id'] }}">{{ g['title'] }}</option>{% endfor %}</select>{% endif %}<label>Note (optional)</label><input name="note" maxlength="100" placeholder="e.g. Weekly savings">
 <button class="primary full">{{ action }} savings</button></form>
 <p class="hint">This records a transaction in the app. It does not move real M-Pesa money.</p></section>
 {% endblock %}
